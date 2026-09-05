@@ -1,15 +1,20 @@
 package org.firstinspires.ftc.teamcode;
 
-import com.qualcomm.robotcore.eventloop.opmode.OpMode;
-import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
-@TeleOp
+import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
+import com.qualcomm.robotcore.eventloop.opmode.OpMode;
+
+@Disabled
+@Autonomous
 public class HelloWorld extends OpMode {
 
     @Override
     public void init() {
-        telemetry.addData("Hello","World");
+       telemetry.addData("Hello!", "Sarah Hasan"); // First comment
+
     }
+
 
     @Override
     public void loop() {
