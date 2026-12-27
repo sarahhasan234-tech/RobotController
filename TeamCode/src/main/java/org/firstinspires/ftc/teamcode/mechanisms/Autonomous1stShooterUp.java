@@ -18,7 +18,7 @@ public class Autonomous1stShooterUp extends OpMode {
     // Using gamepads to control forward or sideways movement
     // Using if / else options to choose from Moving Forward / Backward /Sideways, keeping other zero
 
-    double launcherPowerPercentage = 50.0;
+    double launcherPowerPercentage = 47.0;
 
     final double DRIVE_SPEED = 0.5;
     final double WHEEL_DIAMETER_MM = 96;
@@ -47,8 +47,9 @@ public class Autonomous1stShooterUp extends OpMode {
 
     private enum AutonomousState
     {
-        DRIVE_FORWARD_1,
+
         LAUNCH,
+        DRIVE_FORWARD_1,
         STRAFE_1,
         DRIVE_FORWARD_2,
         STRAFE_2,
@@ -62,7 +63,7 @@ public class Autonomous1stShooterUp extends OpMode {
     public void init()
     {
 
-             autonomousState = AutonomousState.DRIVE_FORWARD_1;
+             autonomousState = AutonomousState.LAUNCH;
 
              leftFrontDrive = hardwareMap.get(DcMotor.class,"left_front_drive");
              rightFrontDrive = hardwareMap.get(DcMotor.class,"right_front_drive");
@@ -154,23 +155,25 @@ public class Autonomous1stShooterUp extends OpMode {
          }
 
          switch (autonomousState) {
-             case DRIVE_FORWARD_1:
-
-                 //launcher.setPower(launcherPowerPercentage / 100.0);
-                 if (drive(DRIVE_SPEED, 0, -200, DistanceUnit.MM, 0.5)) {
-                     autoTimer.reset();
-                     autonomousState = AutonomousState.LAUNCH;
-                 }
-                 break;
 
              case LAUNCH:
                  if (autoTimer.seconds() < 3.0) {
                      launch(true);
                  } else {
                      launch(false);
+                     autonomousState = AutonomousState.DRIVE_FORWARD_1;
+                 }
+                 break;
+
+             case DRIVE_FORWARD_1:
+
+                 //launcher.setPower(launcherPowerPercentage / 100.0);
+                 if (drive(DRIVE_SPEED, 0, -200, DistanceUnit.MM, 0.5)) {
+                     autoTimer.reset();
                      autonomousState = AutonomousState.STRAFE_1;
                  }
                  break;
+
 
              case STRAFE_1:
                  if (drive(DRIVE_SPEED, 400 * alliance_sign, 0, DistanceUnit.MM, 0.2)) {
@@ -179,7 +182,7 @@ public class Autonomous1stShooterUp extends OpMode {
                  break;
 
              case DRIVE_FORWARD_2:
-                 if (drive(DRIVE_SPEED, 0, -1830, DistanceUnit.MM, 0.2)) {
+                 if (drive(DRIVE_SPEED, 0, -1800, DistanceUnit.MM, 0.2)) {
                      autonomousState = AutonomousState.STRAFE_2;
                  }
                  break;
